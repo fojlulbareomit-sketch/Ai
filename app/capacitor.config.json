@@ -1,0 +1,6 @@
+{
+  "appId": "com.omai.assistant",
+  "appName": "OM AI",
+  "webDir": "public",
+  "bundledWebRuntime": false
+}

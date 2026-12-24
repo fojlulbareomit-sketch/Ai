@@ -1,0 +1,7 @@
+পরবর্তী বাস্তব কাজের তালিকা
+1. API provider credentials সার্ভারে নিরাপদে configure ও test করা।
+2. নির্দিষ্ট ভিডিও জেনারেশন provider বেছে API integration।
+3. YouTube/TikTok developer app + OAuth consent flow; post preview এবং explicit approval।
+4. Android native plugins: app launch, intents, notifications—প্রতিটি permission user-এর সম্মতিতে।
+5. Android SDK দিয়ে debug APK build, ফোনে install ও পরীক্ষা।
+6. Release signing key নিরাপদে সংরক্ষণ; কখনো chat-এ বা repository-তে দেবেন না।

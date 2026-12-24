@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b19"><link rel="manifest" href="manifest.webmanifest">
+<title>OM AI Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 24%,#20285a,#080b19 60%);color:#f4f6ff;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+main{max-width:540px;margin:auto;min-height:100vh;padding:18px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;font-size:22px;letter-spacing:2px}.badge{font-size:10px;color:#b8c5ef;border:1px solid #44517f;padding:6px 10px;border-radius:20px}
+h1{text-align:center;font-size:23px;margin:26px 0 5px}.hint{text-align:center;color:#aeb9dc;font-size:13px;margin:0}
+.orbarea{height:220px;display:grid;place-items:center}.orb{width:145px;height:145px;border-radius:50%;background:radial-gradient(circle at 32% 25%,white 0,#9bf5ff 8%,#5684ff 30%,#753cff 58%,#111638 78%);box-shadow:0 0 35px #659aff,0 0 95px #754aff88;animation:float 4s ease-in-out infinite;position:relative}
+.orb:before,.orb:after{content:"";position:absolute;inset:-15px;border:2px solid #83baff88;border-radius:50%;animation:ring 2.5s infinite}.orb:after{inset:-30px;animation-delay:1.2s}.orb.active{animation:listen .6s infinite alternate;box-shadow:0 0 55px #74faff,0 0 110px #754aff}
+@keyframes float{50%{transform:translateY(-9px)}}@keyframes listen{to{transform:scale(1.12)}}@keyframes ring{to{transform:scale(1.35);opacity:0}}
+#status{text-align:center;color:#cbd7ff;min-height:25px;font-size:13px}
+.panel{background:#0d142bdf;border:1px solid #2a3764;border-radius:16px;padding:12px;margin:9px 0}
+#chat{height:210px;overflow:auto;display:flex;flex-direction:column;gap:8px}.msg{padding:10px 12px;border-radius:13px;max-width:94%;font-size:14px;line-height:1.55;white-space:pre-wrap}.bot{background:#202b50;align-self:flex-start}.user{background:#4c4fe0;align-self:flex-end}.row{display:flex;gap:7px;margin-top:9px}
+input,select{min-width:0;flex:1;background:#101a36;border:1px solid #344574;color:white;border-radius:11px;padding:11px;font:inherit}button{border:0;border-radius:11px;padding:11px 13px;background:linear-gradient(120deg,#367bff,#8753ff);color:white;font-weight:700;font-size:13px}
+.actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:5px 0 12px}.secondary{background:#202b4d;border:1px solid #3b4a79}
+.small{font-size:11px;color:#9aa8ce;line-height:1.6}.agents{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agent{padding:10px;background:#111a35;border:1px solid #2b3a68;border-radius:11px;color:#dce5ff;text-align:left}.agent span{font-size:19px}.agent b{display:block;font-size:12px;margin-top:4px}.agent.selected{border-color:#9a8cff;background:#20234a}
+footer{text-align:center;color:#7280a8;font-size:11px;margin-top:auto;padding:15px 0 4px}
+</style></head>
+<body><main>
+<header><div class="brand">✦ OM AI</div><div class="badge">PERSONAL ASSISTANT</div></header>
+<h1>আমি কীভাবে সাহায্য করব?</h1><p class="hint">বাংলায় বা English-এ লিখুন অথবা কথা বলুন</p>
+<div class="orbarea"><div class="orb" id="orb"></div></div><div id="status">প্রস্তুত — মাইক্রোফোন চাপুন বা লিখুন</div>
+<section class="panel"><div class="row"><select id="agent" aria-label="AI Agent"><option value="personal">🧠 Personal Assistant</option><option value="voice">🎙️ Voice Assistant</option><option value="video">🎬 Video Creator</option><option value="content">📺 Content Assistant</option><option value="research">🔎 Research Agent</option></select></div>
+<div id="chat"><div class="msg bot">স্বাগতম! OM AI প্রস্তুত। AI সার্ভার সেটআপ করা থাকলে আমি বাস্তব AI উত্তর দিতে পারব।</div></div>
+<div class="row"><input id="prompt" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off"><button id="send">পাঠান</button></div></section>
+<div class="actions"><button id="mic">🎙️ কথা বলুন</button><button id="stop" class="secondary">থামুন</button><button id="repeat" class="secondary">🔊 আবার শুনুন</button><button id="server" class="secondary">⚙️ সার্ভার</button></div>
+<section class="panel"><div class="small">আপনার ৫টি AI AGENT</div><div class="agents">
+<button class="agent selected" data-agent="personal"><span>🧠</span><b>Personal Assistant</b></button>
+<button class="agent" data-agent="voice"><span>🎙️</span><b>Voice Assistant</b></button>
+<button class="agent" data-agent="video"><span>🎬</span><b>Video Creator</b></button>
+<button class="agent" data-agent="content"><span>📺</span><b>Content Assistant</b></button>
+<button class="agent" data-agent="research"><span>🔎</span><b>Research Agent</b></button></div></section>
+<p class="small">ভয়েস সুবিধা ব্রাউজারের সমর্থন ও অনুমতির ওপর নির্ভরশীল। এই অ্যাপ নিজে থেকে পোস্ট প্রকাশ বা ফোনের সংবেদনশীল সেটিংস বদলায় না।</p>
+<footer>OM AI • Android-ready web app starter</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), chat=$('chat'), orb=$('orb');
+let lastReply='',recognition=null,agent='personal';\nlet apiBase=(localStorage.getItem('om_api_base')||'').replace(/\\/$/,'');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function say(t){lastReply=t;if(!('speechSynthesis'in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='bn-BD';u.rate=.95;speechSynthesis.speak(u)}
+async function send(q){
+ q=(q||$('prompt').value).trim();if(!q)return;$('prompt').value='';add(q,'user');$('status').textContent='OM AI ভাবছে…';
+ try{
+  const r=await fetch((apiBase||'')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q,agent})});
+  const data=await r.json();
+  if(!r.ok)throw new Error(data.message||data.error||'সার্ভার উত্তর দেয়নি');
+  const reply=data.reply||'দুঃখিত, উত্তর পাওয়া যায়নি।';add(reply,'bot');say(reply);$('status').textContent='উত্তর প্রস্তুত';
+ }catch(err){
+  const msg='AI সার্ভারের সঙ্গে সংযোগ হয়নি। '+err.message+' । সার্ভার চালু ও API সেটআপ পরীক্ষা করুন।';
+  add(msg,'bot');$('status').textContent='সংযোগ প্রয়োজন';
+ }
+}
+$('send').onclick=()=>send();$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('agent').onchange=e=>{agent=e.target.value;document.querySelectorAll('.agent').forEach(b=>b.classList.toggle('selected',b.dataset.agent===agent));};
+document.querySelectorAll('.agent').forEach(b=>b.onclick=()=>{$('agent').value=b.dataset.agent;$('agent').dispatchEvent(new Event('change'));});
+$('repeat').onclick=()=>lastReply?say(lastReply):$('status').textContent='এখনও কোনো উত্তর নেই';\n$('server').onclick=()=>{const v=prompt('আপনার HTTPS backend URL দিন (যেমন https://your-server.example). শুধু সার্ভার URL দিন, /api/chat নয়। খালি রাখলে একই origin ব্যবহার হবে।',apiBase);if(v===null)return;apiBase=v.trim().replace(/\\/$/,'');localStorage.setItem('om_api_base',apiBase);$('status').textContent=apiBase?'Backend URL সংরক্ষিত':'একই origin ব্যবহার হবে'};
+$('stop').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();orb.classList.remove('active');$('status').textContent='থামানো হয়েছে'};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){recognition=new SR();recognition.lang='bn-BD';recognition.interimResults=true;recognition.continuous=false;recognition.onstart=()=>{orb.classList.add('active');$('status').textContent='শুনছি…'};recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;$('prompt').value=t;if(e.results[e.results.length-1].isFinal)send(t)};recognition.onerror=e=>$('status').textContent='মাইক্রোফোন সমস্যা: '+e.error;recognition.onend=()=>{orb.classList.remove('active');if($('status').textContent==='শুনছি…')$('status').textContent='আবার চেষ্টা করুন'};$('mic').onclick=()=>{try{recognition.start()}catch(e){$('status').textContent='মাইক্রোফোন ইতিমধ্যে চালু আছে'}}}
+else $('mic').onclick=()=>$('status').textContent='এই ব্রাউজারে ভয়েস ইনপুট নেই; Chrome ব্যবহার করে দেখুন';
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
